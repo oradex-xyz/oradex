@@ -8,9 +8,9 @@ test("brand basics", () => {
   assert.equal(BRAND.url, "https://oradex.xyz");
 });
 
-test("nothing is claimed before it exists: no CA, no X handle, no repository link, domain not marked live", () => {
+test("nothing is claimed before it exists: no CA, no X handle, no repository link; the domain is marked live", () => {
   assert.equal(TOKEN.isLive, false);
   assert.equal(BRAND.hasX, false);
   assert.equal(hasGithub, false);
-  assert.equal(DOMAIN_LIVE, false);
+  assert.equal(DOMAIN_LIVE, true);
 });

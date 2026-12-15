@@ -8,9 +8,9 @@ const CA: string = "TBA";
 /**
  * True once the domain serves this site. While false, pages carry noindex and a production *.vercel.app host is served as is
  * instead of redirecting to a domain that does not serve the site.
- * 15 Dec 2026: oradex.xyz is being bought and waits for Cloudflare, so false. The lead flips it once the host serves the site.
+ * 16 Dec 2026: oradex.xyz serves the site (Coolify), so true.
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 

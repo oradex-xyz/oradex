@@ -6,8 +6,8 @@ ORADEX is a read-only monitor for the lending markets on Robinhood Chain that ta
 
 ## Read this before anything else
 
-- **What runs today.** The site at https://oradex.xyz (once its domain serves it) reads every stock-token market of the Morpho Blue lending contracts on Robinhood Chain on each visit, with a 60-second cache: `/board` lists them with a status, `/market/<id>` shows the three prices, 24 hours of history and the cost-to-move walk, and the home page has a one-click "read a TWAP market now" that needs no wallet and sends nothing.
-- **What the contract does.** `OradexRecorder` reads a market's oracle (always the oracle the lending contract names), a pool the Uniswap v3 factory confirms for the same pair, and a feed, and stores one reading per (market, pool, feed) at most every 50 minutes. It has no owner, no admin, no fee, no upgrade path and holds no funds. **It is not deployed yet**: until it is, the site runs the exact compiled recorder code as a read-only preview (an `eth_call` with a state override) and the record button stays off.
+- **What runs today.** The site at https://oradex.xyz reads every stock-token market of the Morpho Blue lending contracts on Robinhood Chain on each visit, with a 60-second cache: `/board` lists them with a status, `/market/<id>` shows the three prices, 24 hours of history and the cost-to-move walk, and the home page has a one-click "read a TWAP market now" that needs no wallet and sends nothing.
+- **What the contract does.** `OradexRecorder` reads a market's oracle (always the oracle the lending contract names), a pool the Uniswap v3 factory confirms for the same pair, and a feed, and stores one reading per (market, pool, feed) at most every 50 minutes. It has no owner, no admin, no fee, no upgrade path and holds no funds. **It is deployed** on Robinhood Chain at `0x93c94a101911f4592c3e9d8ab0d1cb305a149a70` (16 December 2026, block 138874471) and its source is verified on the explorer. No reading has been recorded on mainnet yet; the "Preview" on a market page runs the same recorder code as a read-only `eth_call` and sends nothing.
 - **What is planned and not built.** Deviation alerts and anything the $ORDX token might unlock are on `/roadmap` and `/token`, labelled Planned or Concept. An hourly keeper script exists (`keeper/`), runs as a dry run by default and is not running anywhere yet.
 - **What nothing here claims.** A green status means the sources agree within 1% right now, nothing more. It is not a safety guarantee for any loan, any market or any token, and nothing in this repository promises a value for $ORDX.
 
@@ -60,7 +60,17 @@ cd .. && bash scripts/fork-test.sh   # mainnet-fork tests against the official R
 - `npm run verify-deployment` against a deployment on the same kind of fork: 8 of 8 checks passed.
 - `node keeper/record-hourly.mjs` dry run against mainnet: 114 markets in 12 batches, about 20.3 million gas for one hourly run.
 
-Not run: a deployment to mainnet (the recorder is not deployed), and the keeper with `--send`.
+16 December 2026 (UTC), after the mainnet deployment:
+
+- `npm run verify-deployment -- --recorder 0x93c94a101911f4592c3e9d8ab0d1cb305a149a70 --tx 0x17e635315e96af2327a17c09d656e2ce4aa4f849ee536c58d1d68dd756bf06b6`:
+  8 of 8 checks passed (chain id, code present, creation transaction created that address, creation code equal to this
+  repository's build, constructor arguments, parameters read back, runtime code, `read()` of the pool-average NVDA market with
+  flags 7). The deployment used 1,632,454 gas (receipt).
+- Source verified on https://robinhoodchain.blockscout.com (standard JSON input from `scripts/explorer-kit.mjs`).
+- Browser checks (`scripts/e2e-browser.mjs`) rerun in full on a fresh anvil fork of mainnet: 39 of 39 passed, including
+  `/method` at 360 px and a new check that `/deploy` is gone (404 even on localhost).
+
+Not run: a recorded reading on mainnet, and the keeper with `--send`.
 
 ## Look at the site
 
@@ -76,7 +86,7 @@ Open http://localhost:7320. With no configuration every page reads the official 
 
 | Contract | Address | Explorer |
 |---|---|---|
-| OradexRecorder | not deployed yet | — |
+| OradexRecorder | `0x93c94a101911f4592c3e9d8ab0d1cb305a149a70` | [Blockscout](https://robinhoodchain.blockscout.com/address/0x93c94a101911f4592c3e9d8ab0d1cb305a149a70?tab=contract) (source verified; deployed 16 Dec 2026, block 138874471, [creation transaction](https://robinhoodchain.blockscout.com/tx/0x17e635315e96af2327a17c09d656e2ce4aa4f849ee536c58d1d68dd756bf06b6)) |
 
 Constructor arguments: the Morpho Blue singleton `0x9d53d5e3bd5e8d4cbfa6db1ca238aea02e651010`, the Uniswap v3 factory `0x1f7d7550b1b028f7571e69a784071f0205fd2efa`, the ArbSys precompile `0x…0064` as block source, a TWAP window of 1800 s, a minimum gap of 3000 s and 250,000 gas per outside read. A reading stores the oracle price, the pool's TWAP tick and mean liquidity, the feed answer and its update time, three flags (oracle, pool, feed answered), the L2 block and the time. A source that fails is stored as failed, never as zero. The creation code is 7,832 bytes, sha256 `43c35ef588a0cd96633a93c1457c7748add24db06e9b936d08f2c02287183e17`.
 
@@ -127,8 +137,8 @@ $ORDX is the ORADEX token on Robinhood Chain. Contract address: announced on htt
 | `STORE_KEY_PREFIX` | key prefix in a shared Redis | text, default `oradex:` |
 | `TRUST_PROXY_HEADERS` | believe the reverse proxy's `x-forwarded-for` (not needed on Vercel) | `1` |
 
-3. After the deploy check `/` (200), `/api/health` (`"ok":true`), `/api/board` (JSON with `counts`) and that `/deploy` is 404.
-4. Contract: `/deploy` works only on localhost. Deploy `OradexRecorder` with the arguments above, put the address, block and transaction in `src/config/contracts.ts`, then run `npm run verify-deployment`.
+3. After the deploy check `/` (200), `/api/health` (`"ok":true`), `/api/board` (JSON with `counts`).
+4. Contract (only if you want your own recorder): deploy `OradexRecorder` with the arguments above, for example with `forge create` in `contracts/`, put the address, block and transaction in `src/config/contracts.ts`, then run `npm run verify-deployment`.
 5. Keeper: `node keeper/record-hourly.mjs` prints the plan; `ORADEX_KEEPER_KEY_PATH=<path to a file with one 0x private key> node keeper/record-hourly.mjs --send` sends it. Use a wallet that only pays gas.
 
 ## Contributing

@@ -1,10 +1,10 @@
 import { isAddress } from "@/config/brand";
 
 /*
- * OradexRecorder on Robinhood Chain. Not deployed yet (15 Dec 2026): the address, the deploy block and the deploy transaction
- * live here (one place) and every page, /api/proof and llms.txt read them. Until the address is set, pages say "not deployed
- * yet", the record button stays disabled, and the recorder preview runs the exact compiled recorder code against live chain
- * state with a read-only eth_call (state override), which sends nothing.
+ * OradexRecorder on Robinhood Chain, deployed 16 Dec 2026 (block 138874471). The address, the deploy block and the deploy
+ * transaction live here (one place) and every page, /api/proof and llms.txt read them. Without an address, pages say "not
+ * deployed yet" and the record button stays disabled; the recorder preview always runs the exact compiled recorder code
+ * against live chain state with a read-only eth_call (state override), which sends nothing.
  *
  * Constructor parameters, fixed at deploy (reasons in the internal notes, "Parameters"):
  *   morpho       Morpho Blue singleton; the oracle of a market always comes from Morpho, never from the caller.
@@ -15,9 +15,14 @@ import { isAddress } from "@/config/brand";
  *   readGas      250,000 gas forwarded to each outside read (the heaviest oracle read measured on a fork used < 60,000).
  */
 export const DEPLOYED = {
-  recorder: "" as string,
-  deployBlock: 0,
-  deployTx: "" as string,
+  // deployed 16 Dec 2026
+  recorder: "0x93c94a101911f4592c3e9d8ab0d1cb305a149a70" as string,
+  deployBlock: 138874471,
+  deployTx: "0x17e635315e96af2327a17c09d656e2ce4aa4f849ee536c58d1d68dd756bf06b6" as string,
+  /** gasUsed from the deploy transaction's receipt (status 1), as printed by verify-deployment on 16 Dec 2026. */
+  deployGas: 1_632_454,
+  /** Source verified on the Robinhood Chain Blockscout explorer, 16 Dec 2026. */
+  verified: true,
 };
 
 export const PARAMS = {

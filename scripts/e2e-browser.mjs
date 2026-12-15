@@ -17,6 +17,17 @@ const BASE = process.argv[3] ?? "http://localhost:7322";
 const MARKET = process.env.E2E_MARKET ?? "0xbe3a53552a5600381ca1d858cc425a2601becbd77c43c753698890a22adbbb0d";
 const ANVIL = E.anvil;
 let failed = 0;
+// Polls page text from Node. page.waitForFunction evaluates a string in the page, which this site's CSP (no 'unsafe-eval')
+// refuses in current Playwright builds.
+const waitText = async (page, sel, test, timeout) => {
+  const end = Date.now() + timeout;
+  for (;;) {
+    const t = (await page.locator(sel).first().innerText({ timeout: 1000 }).catch(() => null)) ?? "";
+    if (test(t)) return t;
+    if (Date.now() > end) throw new Error(`timeout waiting for ${sel}`);
+    await page.waitForTimeout(250);
+  }
+};
 const ok = (name, cond, detail = "") => {
   if (!cond) failed++;
   console.log(cond ? "PASS" : "FAIL", name, detail);
@@ -74,6 +85,9 @@ const overflow = (page) =>
 const snapshot = await rpc("evm_snapshot");
 await rpc("anvil_setBalance", [E.wallet, "0x8ac7230489e80000"]); // 10 ETH for gas
 await rpc("anvil_impersonateAccount", [E.wallet]);
+// The owner's deploy page was removed after the recorder went live and was verified (16 Dec 2026): 404 even on localhost.
+ok("/deploy is gone (404 on localhost)", (await fetch(BASE + "/deploy")).status === 404);
+
 const browser = await chromium.launch({ channel: "chrome" });
 async function actor(width = 1280, withWallet = true) {
   const ctx = await browser.newContext({ viewport: { width, height: 900 } });
@@ -106,7 +120,7 @@ try {
     await page.click("[data-testid=account-chip]");
     await page.waitForSelector("[data-testid=account-menu]");
     ok("account menu shows the network", /Robinhood Chain/.test(await page.locator("[data-testid=account-network]").innerText()));
-    await page.waitForFunction(() => !/…/.test(document.querySelector("[data-testid=account-balance]")?.textContent ?? "…"), null, { timeout: 15000 }).catch(() => {});
+    await waitText(page, "[data-testid=account-balance]", (t) => t !== "" && !/…/.test(t), 15000).catch(() => {});
     ok("account menu shows the native balance", /ETH/.test(await page.locator("[data-testid=account-balance]").innerText()));
     for (const w of [360, 390, 768, 1024, 1440]) {
       await page.setViewportSize({ width: w, height: 900 });
@@ -161,7 +175,7 @@ try {
   await page.click("[data-testid='wallet-io.metamask']");
   await page.waitForSelector("[data-testid=account-chip]");
   await page.click("[data-testid=record-btn]");
-  await page.waitForFunction(() => /Recorded in block|failed|refused|declined|not/i.test(document.querySelector("[data-testid=record-status]")?.textContent ?? ""), null, { timeout: 90000 });
+  await waitText(page, "[data-testid=record-status]", (t) => /Recorded in block|failed|refused|declined|not/i.test(t), 90000);
   const s1 = await page.locator("[data-testid=record-status]").innerText();
   ok("first reading recorded", /Recorded in block/.test(s1), s1);
 
@@ -169,7 +183,7 @@ try {
   const sentBefore = await page.evaluate(() => window.__sent ?? 0);
   await rpc("anvil_mine", ["0x3"]);
   await page.click("[data-testid=record-btn]");
-  await page.waitForFunction((prev) => (document.querySelector("[data-testid=record-status]")?.textContent ?? "") !== prev, s1, { timeout: 60000 }).catch(() => {});
+  await waitText(page, "[data-testid=record-status]", (t) => t !== s1, 60000).catch(() => {});
   const s2 = await page.locator("[data-testid=record-status]").innerText();
   ok("a reading inside the 50-minute gap is refused with the next time", /next reading is accepted at/.test(s2), s2);
   ok("the refused reading never reached the wallet", (await page.evaluate(() => window.__sent ?? 0)) === sentBefore);

@@ -43,6 +43,13 @@ export default function EvidencePage() {
               {recorderLive() ? <A a={CONTRACTS.recorder} /> : "Not deployed yet. The code is written and tested; deployment is up to the owner."}
             </Row>
             <Row k="Deploy transaction">{DEPLOYED.deployTx ? <a className="ox-link ox-mono text-[13px]" href={explorerTx(DEPLOYED.deployTx)} target="_blank" rel="noreferrer">{DEPLOYED.deployTx}</a> : "none yet"}</Row>
+            {recorderLive() ? (
+              <>
+                <Row k="Deploy block">{CONTRACTS.deployBlock.toLocaleString("en-US")}</Row>
+                <Row k="Deploy gas (receipt)">{g(DEPLOYED.deployGas)}</Row>
+                <Row k="Source on the explorer">{DEPLOYED.verified ? "Verified (the explorer compiled the source to the same code)" : "Not verified yet"}</Row>
+              </>
+            ) : null}
             <Row k="Creation code sha256" id="ev-sha">
               <span className="ox-mono text-[13px]">{RUNTIME.creationSha256}</span>
             </Row>
@@ -92,11 +99,11 @@ export default function EvidencePage() {
             <Row k="Mainnet-fork tests">{c.forge.fork} passed against live Robinhood Chain state</Row>
             <Row k="Site tests">{c.npm ? `${c.npm} passed` : "run at the next full check"}</Row>
             <Row k="Browser end-to-end">{c.e2e ? `${c.e2e} checks passed on a local chain with a stand-in wallet` : "run at the next full check"}</Row>
-            <Row k="Not yet done">{recorderLive() ? "See the team transactions below." : "Mainnet deployment and the first recorded reading."}</Row>
+            <Row k="Not yet done">{recorderLive() ? (EVIDENCE_TXS.length ? "See the team transactions below." : "The first recorded reading on mainnet; the hourly keeper is not running yet.") : "Mainnet deployment and the first recorded reading."}</Row>
           </dl>
           <h3 className="ox-label pt-2">Gas measured on a mainnet fork</h3>
           <dl className="ox-kv four" data-testid="ev-gas">
-            <Row k="Deploy">{g(c.gas.deploy)}</Row>
+            <Row k="Deploy (fork test)">{g(c.gas.deploy)}</Row>
             <Row k={`record, ${FIRST_TWAP?.symbol ?? "TWAP"} pool-average market`}>{g(c.gas.recordTwap)}</Row>
             <Row k="record, standard-factory market">{g(c.gas.recordChainlinkFactory)}</Row>
             <Row k="record, custom-oracle market">{g(c.gas.recordCustom)}</Row>
@@ -120,7 +127,7 @@ export default function EvidencePage() {
               ))}
             </ul>
           ) : (
-            <p className="text-muted">None yet. They are listed here with their hashes once the recorder is deployed and used.</p>
+            <p className="text-muted">{recorderLive() ? "None yet. Readings recorded by the team are listed here with their hashes." : "None yet. They are listed here with their hashes once the recorder is deployed and used."}</p>
           )}
         </section>
 

@@ -16,8 +16,8 @@ export default function RoadmapPage() {
     { what: "Board of every stock-token market", state: "Built", note: "Oracle, pool and feed read live in one block, with gaps, feed ages and status rules." },
     { what: "Market page", state: "Built", note: "24-hour chart of the three prices, cost to move the pool 10%, sources and readings." },
     { what: "Read a TWAP market now", state: "Built", note: "One click in the browser, no wallet: oracle price(), pool observe() and the feed, plus the recorder's own read()." },
-    { what: "OradexRecorder contract", state: recorderLive() ? "Built" : "Waiting", note: recorderLive() ? "Deployed; anyone can record a reading." : "Written and tested on a mainnet fork; deployment is the owner's step." },
-    { what: "Hourly keeper", state: "Waiting", note: "Script written (dry run by default); it starts after the recorder is deployed and funded." },
+    { what: "OradexRecorder contract", state: recorderLive() ? "Built" : "Waiting", note: recorderLive() ? "Deployed and source-verified on the explorer; anyone can record a reading." : "Written and tested on a mainnet fork; deployment is the owner's step." },
+    { what: "Hourly keeper", state: "Waiting", note: recorderLive() ? "Script written (dry run by default); not running yet. It starts once its wallet is funded and the interval is set." : "Script written (dry run by default); it starts after the recorder is deployed and funded." },
     { what: "Stage 1 done when", state: "Waiting", note: "Every watched market has an hourly reading for at least 7 days, and at least one reading comes from a wallet outside the team." },
   ];
   const stage2: Item[] = [
