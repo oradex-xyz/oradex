@@ -123,7 +123,7 @@ The site offers to add it when you connect. If a transaction from MetaMask never
 
 ## Token
 
-$ORDX is the ORADEX token on Robinhood Chain. Contract address: announced on https://oradex.xyz at launch. It has no promised value. Token features (for example access to deviation alerts) are a Concept on `/token` and are not built.
+$ORDX is the ORADEX token on Robinhood Chain. Contract address: `0xed8c75d2b683bf92c9a9ec4b77b4a2fa4be11ccd` (launched on Pons; the only address, also shown on https://oradex.xyz/token). It has no promised value. Token features (for example access to deviation alerts) are a Concept on `/token` and are not built.
 
 ## Deploy your own
 

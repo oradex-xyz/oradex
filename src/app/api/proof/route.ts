@@ -1,4 +1,4 @@
-import { BRAND, CHAIN } from "@/config/brand";
+import { BRAND, CHAIN, TOKEN } from "@/config/brand";
 import { MORPHO, ORACLE_FACTORY, STOCK_FACTORY, V3_FACTORY } from "@/config/chainfacts";
 import { CONTRACTS, EVIDENCE_TXS, PARAMS, POWERS, recorderLive } from "@/config/contracts";
 import { RUNTIME } from "@/lib/abi";
@@ -19,6 +19,7 @@ export async function GET(request: Request) {
     {
       project: BRAND.name,
       chain: { name: CHAIN.name, id: CHAIN.id },
+      token: { symbol: BRAND.symbol, address: TOKEN.isLive ? BRAND.ca : null, neededBySite: false },
       recorder: {
         deployed: recorderLive(),
         address: recorderLive() ? CONTRACTS.recorder : null,

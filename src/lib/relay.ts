@@ -7,7 +7,7 @@ import { RUNTIME } from "@/lib/abi";
  * Rules for the JSON-RPC relay, kept apart from the route so they can be tested. Every request is priced in units; each network
  * has a budget and the whole site has a ceiling. Only the request shapes the site itself issues pass:
  *   - eth_call to the contracts the site reads by name (OradexRecorder, Morpho Blue, the Uniswap v3 factory, the USDG/USD and
- *     ETH/USD feeds, $ORDX once it exists), or to ANY address when the call is one of a few fixed-size read selectors (an oracle's
+ *     ETH/USD feeds, the $ORDX token), or to ANY address when the call is one of a few fixed-size read selectors (an oracle's
  *     price(), a pool's slot0/observe/ticks, a feed's latestRoundData...) with a small gas cap;
  *   - eth_call to the virtual recorder address with exactly one state override: the compiled OradexRecorder runtime code this
  *     build ships (src/lib/contracts/runtime.json), so "Read a TWAP market now" can run the recorder's own read() before it is

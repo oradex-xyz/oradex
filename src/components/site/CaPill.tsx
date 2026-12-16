@@ -9,29 +9,35 @@ export function CaPill({ testid = "ca-pill" }: { testid?: string }) {
   const [done, setDone] = useState(false);
   const live = TOKEN.isLive;
   return (
+    // Two rows: label and actions on top, the address on its own full-width row, so a narrow column (footer, phone) never
+    // squeezes the address into a few characters per line.
     <div className="ox-ca" data-testid={testid}>
-      <span className="ox-label shrink-0">{BRAND.symbol} CA</span>
-      <span className="ox-mono min-w-0 flex-1 text-[12.5px]">{live ? BRAND.ca : "TBA, not launched yet"}</span>
-      {live ? (
-        <>
-          <button
-            type="button"
-            className="ox-iconbtn"
-            aria-label="Copy token address"
-            onClick={() => {
-              navigator.clipboard?.writeText(BRAND.ca).then(() => {
-                setDone(true);
-                setTimeout(() => setDone(false), 1500);
-              });
-            }}
-          >
-            {done ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-          </button>
-          <a className="ox-label px-2 hover:text-ink" href={explorerToken(BRAND.ca)} target="_blank" rel="noreferrer">
-            Explorer
-          </a>
-        </>
-      ) : null}
+      <div className="flex min-w-0 items-center gap-2">
+        <span className="ox-label min-w-0 flex-1">{BRAND.symbol} CA</span>
+        {live ? (
+          <>
+            <button
+              type="button"
+              className="ox-iconbtn"
+              aria-label="Copy token address"
+              onClick={() => {
+                navigator.clipboard?.writeText(BRAND.ca).then(() => {
+                  setDone(true);
+                  setTimeout(() => setDone(false), 1500);
+                });
+              }}
+            >
+              {done ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
+            </button>
+            <a className="ox-label px-2 hover:text-ink" href={explorerToken(BRAND.ca)} target="_blank" rel="noreferrer">
+              Explorer
+            </a>
+          </>
+        ) : null}
+      </div>
+      <span className="ox-mono min-w-0 pb-1 pr-2 text-[11px] sm:text-[12.5px] leading-snug [overflow-wrap:anywhere]" data-testid={`${testid}-address`}>
+        {live ? BRAND.ca : "TBA, not launched yet"}
+      </span>
     </div>
   );
 }

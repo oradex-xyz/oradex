@@ -2,8 +2,8 @@
 // To publish the real token contract address, replace the value of CA below. The header pill, the footer, the token page
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
-/** Contract address of $ORDX on Robinhood Chain. "TBA" until the token exists: anything that is not 0x + 40 hex reads as not launched. */
-const CA: string = "TBA";
+/** Contract address of $ORDX on Robinhood Chain, launched on Pons (16 Dec 2026). Anything that is not 0x + 40 hex reads as not launched. */
+const CA: string = "0xed8c75d2b683bf92c9a9ec4b77b4a2fa4be11ccd";
 
 /**
  * True once the domain serves this site. While false, pages carry noindex and a production *.vercel.app host is served as is
@@ -118,8 +118,8 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * Where $ORDX launches: TBA in public copy. Internal note: Pons on Robinhood Chain is the likely launchpad, as for the owner's
- * other launches. ORADEX never needs the token: the board, the market pages and recording a reading are free (gas only).
+ * Where $ORDX trades: launched on Pons (Robinhood Chain) on 16 Dec 2026; buyUrl() opens its Pons page.
+ * ORADEX never needs the token: the board, the market pages and recording a reading are free (gas only).
  */
 export const LAUNCHPAD = {
   name: "Pons",
