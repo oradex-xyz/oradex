@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Board, Row } from "@/lib/server/board";
 import type { Kind, Status } from "@/lib/oracle";
-import { age, pct, usd, usdShort } from "@/lib/format";
+import { age, newMarketsNote, pct, usd, usdShort } from "@/lib/format";
 import { StatusChip, STATUS_WORD } from "@/components/board/StatusChip";
 
 const KINDS: { v: Kind | "all"; label: string }[] = [
@@ -67,7 +67,7 @@ export function BoardTable({ board, initialKind }: { board: Board; initialKind: 
           <span>Read at block {board.block.toLocaleString("en-US")}</span>
           <span>{new Date(board.readAt * 1000).toISOString().slice(11, 16)} UTC, refreshed every minute</span>
           <span>USDG {usd(board.loanUsd.USDG)} · ETH {usd(board.loanUsd.WETH)} (Chainlink)</span>
-          {board.newMarketsSinceSnapshot ? <span className="ox-warn">{board.newMarketsSinceSnapshot} lending markets created since the snapshot are not listed yet</span> : null}
+          {board.newMarketsSinceSnapshot ? <span className="ox-warn">{newMarketsNote(board.newMarketsSinceSnapshot)}</span> : null}
         </div>
       </div>
 

@@ -6,6 +6,7 @@ import { decodeFunctionResult, encodeFunctionData } from "viem";
 import { explorerAddress } from "@/config/brand";
 import { LOAN_USD_FEED, MORPHO } from "@/config/chainfacts";
 import { VIRTUAL_RECORDER } from "@/config/contracts";
+import { READ_NOW_EVENT } from "@/components/site/Announce";
 import { RECORDER_ABI, RUNTIME } from "@/lib/abi";
 import { rpcBatchLoose } from "@/lib/client";
 import { age, pct, short, usd } from "@/lib/format";
@@ -41,11 +42,14 @@ export function ReadNow({ market }: { market: IndexedMarket }) {
 
   useEffect(() => {
     const on = () => location.hash === "#read-now" && setOpen(true);
+    const open = () => setOpen(true);
     const raf = requestAnimationFrame(on);
     addEventListener("hashchange", on);
+    addEventListener(READ_NOW_EVENT, open);
     return () => {
       cancelAnimationFrame(raf);
       removeEventListener("hashchange", on);
+      removeEventListener(READ_NOW_EVENT, open);
     };
   }, []);
 

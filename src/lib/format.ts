@@ -68,3 +68,10 @@ export function pct(n: number | null | undefined, digits = 2): string {
   const r = Number(n.toFixed(digits));
   return `${r > 0 ? "+" : ""}${r.toFixed(digits)}%`;
 }
+
+/** Board note for lending markets created after the market-list snapshot, singular or plural by count. */
+export function newMarketsNote(n: number): string {
+  return n === 1
+    ? "1 lending market created since the snapshot is not listed yet"
+    : `${n.toLocaleString("en-US")} lending markets created since the snapshot are not listed yet`;
+}

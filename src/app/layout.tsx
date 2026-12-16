@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Link from "next/link";
 import "./globals.css";
+import { Announce } from "@/components/site/Announce";
 import { JsonLd } from "@/components/site/JsonLd";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -42,10 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={siteLd} />
         <WalletProvider>
           <WalletModalProvider>
-            <Link href="/#read-now" className="ox-announce" data-testid="announce">
-              <span>One click, no wallet: read a pool-average oracle straight from the chain.</span>
-              <span className="font-semibold">Read it now →</span>
-            </Link>
+            <Announce />
             <SiteHeader />
             <main id="main">{children}</main>
             <SiteFooter />

@@ -97,7 +97,7 @@ function WalletDialog({ onClose }: { onClose: () => void }) {
         <div className="ox-modal-head">
           <div className="min-w-0">
             <h2 id="wallet-title">Connect wallet</h2>
-            <p>Reading a key card needs no wallet. Connect only to record a snapshot on the recorder contract from your own wallet (you pay the gas). Connecting shares your address; every transaction opens in your wallet for you to read and sign. This site never holds a key or your funds.</p>
+            <p>Reading markets and oracles needs no wallet. Connect only to record a reading of a market on the OradexRecorder contract from your own wallet (you pay the gas). Connecting shares your address; every transaction opens in your wallet for you to read and sign. This site never holds a key or your funds.</p>
           </div>
           <button type="button" aria-label="Close" onClick={close} className="ox-iconbtn shrink-0">
             <CloseIcon size={16} />
