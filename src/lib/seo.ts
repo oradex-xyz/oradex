@@ -3,7 +3,7 @@ import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { recorderSentence } from "@/config/contracts";
 
 /** Share image version: bump when src/app/opengraph-image.jpg changes (scripts/make-assets.mjs prints it). */
-export const OG_V = "f6d5f78b";
+export const OG_V = "aeb082ef";
 export const OG_ALT = `${BRAND.name}: oracle, pool and feed prices of every stock-token lending market on Robinhood Chain, side by side.`;
 
 export const HOME_TITLE = `${BRAND.name} | Oracle, pool and feed prices of Robinhood Chain lending markets`;

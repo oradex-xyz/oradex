@@ -74,6 +74,8 @@ Not run: a recorded reading on mainnet, and the keeper with `--send`.
 
 ## Look at the site
 
+The live site is https://oradex.xyz; project updates are posted on X at https://x.com/oradex_xyz. To run it yourself:
+
 ```
 npm install
 npm run build

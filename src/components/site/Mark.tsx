@@ -1,20 +1,21 @@
-/*
- * The ORADEX mark, drawn for this site: three price lines (oracle, pool, feed) meeting at one point, inside a square frame.
- * Inline SVG, follows currentColor. The same paths are rendered to the favicon, icons and share image by
- * scripts/make-assets.mjs.
- */
-export const MARK_PATHS = {
-  frame: "M2 2h20v20H2z",
-  lines: "M5 6.5C10 6.5 12 12 18 12M5 12h13M5 17.5C10 17.5 12 12 18 12",
-  dot: { cx: 18.2, cy: 12, r: 2.1 },
-};
+import { useId } from "react";
 
-export function Mark({ size = 24, className = "", framed = true }: { size?: number; className?: string; framed?: boolean }) {
+/*
+ * The ORADEX mark (the project's own logo: a square frame around four slanted bars), from public/brand/oradex-mark.webp.
+ * The file is single colour, so it is used as an alpha mask over a currentColor fill: the mark follows the text colour
+ * (lime, white or black) like the rest of the type. An <svg>, so it also works inside the home diagram's SVG.
+ * The favicon, icons and share image are made from the same files by scripts/make-assets.mjs.
+ */
+export const MARK_SRC = "/brand/oradex-mark.webp";
+
+export function Mark({ size = 24, className = "" }: { size?: number; className?: string }) {
+  const id = `ox-mark-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true">
-      {framed ? <path d={MARK_PATHS.frame} fill="none" stroke="currentColor" strokeWidth="1.6" /> : null}
-      <path d={MARK_PATHS.lines} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="square" />
-      <circle {...MARK_PATHS.dot} fill="currentColor" />
+      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" style={{ maskType: "alpha" }}>
+        <image href={MARK_SRC} x="1.5" y="1.5" width="21" height="21" />
+      </mask>
+      <rect width="24" height="24" fill="currentColor" mask={`url(#${id})`} />
     </svg>
   );
 }

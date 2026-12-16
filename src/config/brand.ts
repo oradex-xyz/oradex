@@ -21,8 +21,8 @@ const SLUG = "oradex";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "ORDX";
 const DOMAIN = "oradex.xyz";
-/** X account of the project. The order says "https://x.com/" (not created yet), so empty: hides X links, twitter:site and sameAs. */
-const X_HANDLE: string = "";
+/** X account of the project (owner, 16 Dec 2026). Empty would hide the X links, twitter:site and sameAs. */
+const X_HANDLE: string = "oradex_xyz";
 
 export const BRAND = {
   name: NAME,
@@ -43,8 +43,8 @@ export const BRAND = {
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
-  /** Public source repository: none announced yet, so empty (hides the footer link, sameAs and the llms.txt source line). */
-  github: "" as string,
+  /** Public source repository (GitHub account of the ORADEX Team, owner 16 Dec 2026). Empty would hide the footer link, sameAs and the llms.txt source line. */
+  github: "https://github.com/oradex-xyz/oradex" as string,
   ca: CA,
 } as const;
 
